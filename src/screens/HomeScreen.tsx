@@ -20,6 +20,7 @@ const HomeScreen = () => {
             setEditTodo(todo)
             setTodos(todo.title)
         }
+        
        
         return (
             <View style={{
@@ -36,6 +37,7 @@ const HomeScreen = () => {
                         <Text style={{ fontSize: 15, color: '#ffffff', fontWeight: '700' }}>Delete</Text>
                     </TouchableOpacity>
                 </View>
+                   
             </View>
         )
     }
@@ -62,6 +64,9 @@ const HomeScreen = () => {
     setTodos("")
     }
 
+    const handleClear = () => {
+            setTodoList([])
+        }
 
     return (
         <View style={{ alignItems: 'center', }}>
@@ -80,6 +85,10 @@ const HomeScreen = () => {
 
             {/* // render dummyData Item  */}
             <FlatList data={todoList} keyExtractor={(item) => item.id.toString()} renderItem={renderTodos} />
+
+                 <TouchableOpacity onPress={()=>handleClear()}>
+                        <Text style={{textDecorationLine:'underline',color:'#fff'}}>clear</Text>
+                    </TouchableOpacity>
         </View>
     )
 }
